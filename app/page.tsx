@@ -1,12 +1,12 @@
-import { ContactSection } from '@/components/contact-section'
-import { GearShowcase } from '@/components/gear-showcase'
-import { HeroCarousel } from '@/components/hero-carousel'
-import { Manifesto } from '@/components/manifesto'
-import { Reputation } from '@/components/reputation'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
-import { Ticker } from '@/components/ticker'
-import { WhyVanta } from '@/components/why-vanta'
+import { ContactSection } from '@/components/sections/contact-section'
+import { GearShowcase } from '@/components/sections/gear-showcase'
+import { HeroCarousel } from '@/components/hero/hero-carousel'
+import { Manifesto } from '@/components/sections/manifesto'
+import { Reputation } from '@/components/sections/reputation'
+import { SiteFooter } from '@/components/layout/site-footer'
+import { SiteHeader } from '@/components/layout/site-header'
+import { Ticker } from '@/components/sections/ticker'
+import { WhyVanta } from '@/components/sections/why-vanta'
 
 export default function Page() {
   return (

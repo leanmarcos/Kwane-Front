@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ArrowUpRight, Check, Package, RotateCcw, ShieldCheck } from 'lucide-react'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/layout/site-footer'
+import { SiteHeader } from '@/components/layout/site-header'
 import { emailHref, PRODUCTS } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
