@@ -11,6 +11,7 @@ import {
   KeyboardEvent as ReactKeyboardEvent
 } from 'react';
 import gsap from 'gsap';
+import { clamp } from '@/lib/utils';
 
 export type DepthCarouselEntry = {
   image: string;
@@ -29,7 +30,7 @@ export type DepthCarouselItem = string | DepthCarouselEntry;
 type TiltDirection = 'left' | 'right';
 
 export interface DepthCarouselProps {
-  items?: DepthCarouselItem[];
+  items: DepthCarouselItem[];
   cardWidth?: number;
   cardHeight?: number;
   radius?: number;
@@ -80,21 +81,11 @@ interface DragState {
   id: number;
 }
 
-const DEFAULT_ITEMS: DepthCarouselItem[] = [
-  { image: 'https://images.openai.com/static-rsc-4/IvJvWd62FJP4wYMTiRDeTYS7C6sddMTWjsoIHRMGriZyc_LU8N1_OcyZzs87Nfjubw3fgBaE7G6taS73XBC1NUm9pBZdG4WSJJLERTddz55YekIVL6zWXOOwJ3ecrn5OH-4_29uicFQ_7SRqHbdszQtWXCS1FELGwoAhczzPfZr_-qkwpB6X9qJbfU7K-3lO?purpose=fullsize', alt: 'Slide 1' },
-  { image: 'https://picsum.photos/seed/depth2/800/1000', alt: 'Slide 2' },
-  { image: 'https://picsum.photos/seed/depth3/800/1000', alt: 'Slide 3' },
-  { image: 'https://picsum.photos/seed/depth4/800/1000', alt: 'Slide 4' },
-  { image: 'https://picsum.photos/seed/depth5/800/1000', alt: 'Slide 5' },
-  { image: 'https://picsum.photos/seed/depth6/800/1000', alt: 'Slide 6' }
-];
-
-const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 const normalizeItem = (it: DepthCarouselItem): DepthCarouselEntry =>
   typeof it === 'string' ? { image: it, alt: '' } : it;
 
 const DepthCarousel = ({
-  items = DEFAULT_ITEMS,
+  items,
   cardWidth = 300,
   cardHeight = 380,
   radius = 18,
