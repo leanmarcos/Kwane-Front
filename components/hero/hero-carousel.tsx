@@ -75,14 +75,14 @@ function MobileHero({
           tint={COLORS.ink}
           {...DEPTH_CAROUSEL_CONFIG}
           onChange={next => onIndexChange(next)}
-          ariaLabel="VANTA — what we make and why. Swipe or use the arrow keys."
+          ariaLabel={`${BRAND.name} — what we make and why. Swipe or use the arrow keys.`}
         />
       </div>
 
       <div className="relative z-10 flex items-center justify-between gap-4 px-5 pb-[max(1.1rem,env(safe-area-inset-bottom))] pt-1 text-[10px] font-bold uppercase tracking-[0.22em] text-paper/55 md:px-8">
         <span aria-hidden="true">Swipe to bend light</span>
         <span aria-hidden="true" className="text-paper/35">
-          Kwane
+          {BRAND.name}
         </span>
       </div>
     </div>
@@ -125,7 +125,7 @@ export function HeroCarousel() {
 
   useEffect(() => {
     const probe = document.createElement('span')
-    probe.textContent = 'VANTA'
+    probe.textContent = BRAND.name
     probe.style.cssText =
       'position:absolute;left:-9999px;top:-9999px;visibility:hidden;font-family:var(--font-anton)'
     document.body.appendChild(probe)
@@ -170,11 +170,11 @@ export function HeroCarousel() {
 
   return (
     <section
-      aria-label="VANTA Optics — cameras, POV systems and telescopes"
+      aria-label={`${BRAND.fullName} — cameras, POV systems and telescopes`}
       className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-ink md:min-h-[680px]"
     >
       <h1 className="sr-only">
-        VANTA Optics builds field-ready cameras, POV systems and telescopes for the once-in-a-lifetime.
+        {BRAND.fullName} builds field-ready cameras, POV systems and telescopes for the once-in-a-lifetime.
         We know what you&apos;re looking for, and we build the tools to bring it home.
       </h1>
 

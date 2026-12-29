@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/site-data'
 import { FIELD_STATS } from './manifesto.config'
 
 export function Manifesto() {
@@ -19,7 +20,7 @@ export function Manifesto() {
         <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5 xl:col-span-4">
             <p className="max-w-lg text-lg leading-relaxed text-ink/85 md:text-xl">
-              VANTA began in a Cape Town workshop with a stubborn idea: the best camera is the one that
+              {BRAND.name} began in a Cape Town workshop with a stubborn idea: the best camera is the one that
               disappears between you and the moment. No menus to fight. No fragile plastic. No excuses when
               the light finally does something extraordinary.
             </p>
@@ -48,7 +49,7 @@ export function Manifesto() {
             <figure className="relative overflow-hidden bg-ink">
               <img
                 src="/images/workshop.webp"
-                alt="A VANTA technician seating a glass lens element into a matte black camera housing"
+                alt={`A ${BRAND.name} technician seating a glass lens element into a matte black camera housing`}
                 loading="lazy"
                 decoding="async"
                 className="aspect-[16/10] w-full object-cover"

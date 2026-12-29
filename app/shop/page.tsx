@@ -3,13 +3,13 @@ import { ArrowUpRight, Check, Package, RotateCcw, ShieldCheck } from 'lucide-rea
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { PRODUCTS } from '@/lib/products'
-import { emailHref } from '@/lib/site-data'
+import { BRAND, emailHref } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'The Shop',
   description:
-    'Order VANTA POV 01, FIELD 8K and DEEP 200 direct from the studio in Cape Town. Built to order, burn-in tested and shipped insured worldwide.',
+    `Order ${BRAND.name} POV 01, FIELD 8K and DEEP 200 direct from the studio in Cape Town. Built to order, burn-in tested and shipped insured worldwide.`,
 }
 
 const PERKS = [
@@ -19,8 +19,8 @@ const PERKS = [
 ]
 
 const STUDIO_EMAIL = emailHref(
-  'Help me choose — VANTA',
-  "Hi VANTA,\n\nHere's what I'm planning to shoot:\n\nWhere:\nWhen:\n\nThanks,"
+  `Help me choose — ${BRAND.name}`,
+  `Hi ${BRAND.name},\n\nHere's what I'm planning to shoot:\n\nWhere:\nWhen:\n\nThanks,`
 )
 
 export default function ShopPage() {
@@ -43,7 +43,7 @@ export default function ShopPage() {
 
             <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <p className="max-w-xl text-lg leading-relaxed text-ink/80 md:text-xl">
-                Every VANTA is built to order in Cape Town, burn-in tested for 72 hours and shipped insured
+                Every {BRAND.name} is built to order in Cape Town, burn-in tested for 72 hours and shipped insured
                 with its field kit. Pick your way of seeing; we handle the rest.
               </p>
               <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-[10px] font-bold uppercase tracking-[0.2em]">
@@ -65,7 +65,7 @@ export default function ShopPage() {
           const light = index % 2 === 1
           const orderEmail = emailHref(
             `Order enquiry — ${product.name}`,
-            `Hi VANTA,\n\nI'd like to order the ${product.name} (${product.price}).\n\nName:\nShipping country:\nAnything I should know:\n\nThanks,`
+            `Hi ${BRAND.name},\n\nI'd like to order the ${product.name} (${product.price}).\n\nName:\nShipping country:\nAnything I should know:\n\nThanks,`
           )
 
           return (

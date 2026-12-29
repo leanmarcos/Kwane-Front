@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { PRODUCTS, type Product } from '@/lib/products'
+import { BRAND } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 function ProductCard({ product, offset }: { product: Product; offset?: boolean }) {
@@ -87,7 +88,7 @@ export function GearShowcase() {
             <span className="text-stroke-paper">to see it all.</span>
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-silver lg:pb-2">
-            One family, three jobs. Every VANTA shares the same sealed body language, sapphire glass and
+            One family, three jobs. Every {BRAND.name} shares the same sealed body language, sapphire glass and
             five-year promise — whether it is clipped to your chest, rigged on a shoulder or pointed at the
             sky.
           </p>
