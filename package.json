@@ -1,12 +1,15 @@
 {
-  "name": "my-project",
+  "name": "Kwane",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.3.4",
+  "homepage": "https://leanmarcos.github.io/Kwane-Front/",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "predeploy": "npm run build",
+   "deploy": "gh-pages -d build"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -27,6 +30,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "gh-pages": "^6.3.0",
     "postcss": "^8.5",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
