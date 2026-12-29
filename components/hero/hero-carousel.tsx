@@ -7,6 +7,7 @@ import { COLORS, SLIDES, type Slide } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 import { BRAND } from '@/lib/site-data'
 import DepthCarousel, { type DepthCarouselEntry } from './depth-carousel/depth-carousel'
+import { DEPTH_CAROUSEL_CONFIG, IMAGE_DIM, LIQUID_DRAG_CONFIG } from './hero.config'
 import LiquidDrag, { type LiquidDragApi, type LiquidDragItem } from './liquid-drag/liquid-drag'
 
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -72,21 +73,8 @@ function MobileHero({
           items={depthItems}
           cardWidth={card.width}
           cardHeight={card.height}
-          radius={20}
           tint={COLORS.ink}
-          depth={180}
-          spread={44}
-          tilt={24}
-          tiltDirection="right"
-          perspective={1100}
-          visibleCards={3}
-          falloff={0.24}
-          blur={3}
-          duration={650}
-          loop
-          showControls
-          showIndicators
-          autoplay={false}
+          {...DEPTH_CAROUSEL_CONFIG}
           onChange={next => onIndexChange(next)}
           ariaLabel="VANTA — what we make and why. Swipe or use the arrow keys."
         />
@@ -110,7 +98,7 @@ function StaticHero() {
         alt=""
         className="absolute inset-0 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-ink/40" />
+      <div aria-hidden="true" className="absolute inset-0 bg-ink" style={{ opacity: IMAGE_DIM }} />
       <div className="absolute inset-0 flex items-center justify-center px-5 text-center">
         <p className="font-display text-[clamp(2.1rem,5.4vw,14rem)] uppercase leading-[0.88] tracking-[-0.015em] text-paper">
           We know what{' '}
@@ -202,21 +190,8 @@ export function HeroCarousel() {
           <LiquidDrag
             items={liquidItems}
             initialIndex={0}
-            duration={0.9}
-            dragSensitivity={1}
-            distortion={1}
-            dispersion={1}
-            shine={1}
-            titleSize={0.85}
-            imageSize={1}
-            rotateImages={false}
             fontFamily={displayFont}
-            fontWeight={400}
-            maxDpr={2}
-            draggable
-            keyboard
-            showArrows
-            loop
+            {...LIQUID_DRAG_CONFIG}
             apiRef={apiRef}
             onIndexChange={setIndex}
             ariaLabel={`${BRAND.name} — what we make and why. Drag, use the arrow keys, or jump with the slide indicators.`}

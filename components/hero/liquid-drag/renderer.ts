@@ -34,6 +34,9 @@ type Settings = Required<
     | 'distortion'
     | 'dispersion'
     | 'shine'
+    | 'imageDim'
+    | 'titleY'
+    | 'raisedTitleY'
     | 'maxDpr'
   >
 >;
@@ -64,7 +67,8 @@ export function createRenderer(canvas: HTMLCanvasElement, items: LiquidDragItem[
     'layoutB',
     'sizes',
     'rotateImages',
-    'effects'
+    'effects',
+    'look'
   ]) {
     uniforms[key] = gl.getUniformLocation(program, key);
   }
@@ -217,6 +221,7 @@ export function createRenderer(canvas: HTMLCanvasElement, items: LiquidDragItem[
       gl.uniform2f(uniforms.sizes, titleSize, widestTitle);
       gl.uniform1i(uniforms.rotateImages, options.rotateImages ? 1 : 0);
       gl.uniform3f(uniforms.effects, distortion, dispersion, shine);
+      gl.uniform3f(uniforms.look, options.imageDim, options.titleY, options.raisedTitleY);
       gl.uniform1f(uniforms.aspect, canvas.width / canvas.height);
       gl.uniform1f(uniforms.progress, progress);
       gl.uniform1f(uniforms.velocity, speed);

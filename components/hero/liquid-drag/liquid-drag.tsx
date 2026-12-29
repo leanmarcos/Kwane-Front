@@ -34,6 +34,9 @@ export type LiquidDragProps = {
   shine?: number;
   titleSize?: number;
   imageSize?: number;
+  imageDim?: number;
+  titleY?: number;
+  raisedTitleY?: number;
   fontFamily?: string;
   fontWeight?: number;
   maxDpr?: number;
@@ -59,6 +62,9 @@ export default function LiquidDrag({
   shine = 1,
   titleSize = 1,
   imageSize = 1,
+  imageDim = 0.4,
+  titleY = 0.5,
+  raisedTitleY = 0.36,
   fontFamily = 'Helvetica Neue, Arial, sans-serif',
   fontWeight = 500,
   maxDpr = 2,
@@ -84,6 +90,9 @@ export default function LiquidDrag({
     shine,
     titleSize,
     imageSize,
+    imageDim,
+    titleY,
+    raisedTitleY,
     fontFamily,
     fontWeight,
     maxDpr,
@@ -102,7 +111,7 @@ export default function LiquidDrag({
 
   useEffect(() => {
     controls.current?.refresh();
-  }, [loop, titleSize, imageSize, rotateImages, distortion, dispersion, shine, fontFamily, fontWeight, maxDpr]);
+  }, [loop, titleSize, imageSize, imageDim, titleY, raisedTitleY, rotateImages, distortion, dispersion, shine, fontFamily, fontWeight, maxDpr]);
 
   useEffect(() => {
     if (!count) return;
@@ -361,7 +370,8 @@ export default function LiquidDrag({
           aria-hidden="true"
         >
           <img
-            className="absolute inset-0 h-full w-full object-cover brightness-[0.6]"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ filter: `brightness(${1 - imageDim})` }}
             alt=""
             src={item.image}
             draggable={false}
@@ -369,7 +379,7 @@ export default function LiquidDrag({
           <span
             className="absolute inset-x-0 -translate-y-1/2 whitespace-pre-line text-balance px-5 text-center leading-[0.9] tracking-[-0.02em]"
             style={{
-              top: (item.titleScale ?? 1) < 0.99 ? '36%' : '50%',
+              top: (item.titleScale ?? 1) < 0.99 ? `${raisedTitleY * 100}%` : `${titleY * 100}%`,
               fontFamily,
               fontWeight,
               color: item.color || '#FAFAFA',

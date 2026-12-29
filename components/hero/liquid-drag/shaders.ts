@@ -16,6 +16,7 @@ uniform vec2 sizes;
 uniform bool rotateImages;
 uniform vec4 layoutA, layoutB;
 uniform vec3 effects;
+uniform vec3 look; // x = photo dim, y = title position, z = raised title position
 uniform float aspect, progress, velocity, pointerY;
 
 float bell(float x) { return exp(-x * x); }
@@ -37,10 +38,10 @@ vec3 slide(vec2 p, float offset, vec3 bg, sampler2D title, sampler2D product, ve
   vec2 cover = ratio > 1.0 ? vec2(1.0, 1.0 / ratio) : vec2(ratio, 1.0);
   vec2 i = (p - 0.5) * cover + 0.5;
   vec3 color = layer(product, i, split * cover.x, bg);
-  color *= 1.0 - 0.4 * textureLod(product, i, 0.0).a; // oscurece la foto
+  color *= 1.0 - look.x * textureLod(product, i, 0.0).a; // oscurece la foto
 
   float titleScale = metrics.w;
-  float titleY = titleScale < 0.99 ? 0.36 : 0.5; // el slide final deja sitio al botón
+  float titleY = titleScale < 0.99 ? look.z : look.y; // el slide final deja sitio al botón
   vec2 t = (p - vec2(0.5 - offset * 0.2422, titleY + 0.084 * abs(offset))) * vec2(aspect, 1.0);
   t.y += 0.07 * offset * t.x;
   // sizes.y = título más ancho: todos usan el tamaño con el que ese cabe en pantalla
