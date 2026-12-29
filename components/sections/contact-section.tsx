@@ -1,16 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { CopyEmailButton } from '@/components/sections/copy-email-button'
-import { BRAND, emailHref } from '@/lib/site-data'
-
-const STUDIO_EMAIL = emailHref(
-  'Project enquiry — VANTA',
-  "Hi VANTA,\n\nHere's what I'm planning to shoot:\n\nWhere:\nWhen:\nWhat I need to bring back:\n\nThanks,"
-)
-
-const DEMO_EMAIL = emailHref(
-  'Field demo request — VANTA',
-  "Hi VANTA,\n\nI'd like to book a field demo. I'm based in:\n\nTools I'm curious about:\n\nThanks,"
-)
+import { BRAND } from '@/lib/site-data'
+import { DEMO_EMAIL, STUDIO_EMAIL, SUPPORT_EMAIL } from './contact-section.config'
 
 export function ContactSection() {
   return (
@@ -115,7 +106,7 @@ export function ContactSection() {
             <p className="mt-6 text-sm leading-relaxed text-ink/65">
               Warranty or repair? Send your serial number to{' '}
               <a
-                href={emailHref('Support request — VANTA')}
+                href={SUPPORT_EMAIL}
                 className="font-semibold text-ink underline decoration-ink/40 decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
               >
                 {BRAND.email}

@@ -4,14 +4,8 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { BrandLockup } from '@/components/layout/brand-mark'
+import { NAV } from './site-header.config'
 import { cn } from '@/lib/utils'
-
-const NAV = [
-  { label: 'Ethos', href: '/#ethos' },
-  { label: 'Gear', href: '/#gear' },
-  { label: 'Field notes', href: '/#field-notes' },
-  { label: 'Contact', href: '/#contact' },
-]
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)

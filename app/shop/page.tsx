@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { ArrowUpRight, Check, Package, RotateCcw, ShieldCheck } from 'lucide-react'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
-import { emailHref, PRODUCTS } from '@/lib/site-data'
+import { PRODUCTS } from '@/lib/products'
+import { emailHref } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {

@@ -1,4 +1,4 @@
-import { TESTIMONIALS } from '@/lib/site-data'
+import { TESTIMONIALS } from './reputation.config'
 
 export function Reputation() {
   return (

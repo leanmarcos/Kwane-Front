@@ -1,4 +1,4 @@
-import { FIELD_STATS } from '@/lib/site-data'
+import { FIELD_STATS } from './manifesto.config'
 
 export function Manifesto() {
   return (

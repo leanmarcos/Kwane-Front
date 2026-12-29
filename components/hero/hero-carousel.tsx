@@ -3,11 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, MoveHorizontal } from 'lucide-react'
-import { COLORS, SLIDES, type Slide } from '@/lib/site-data'
+import { BRAND, COLORS } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
-import { BRAND } from '@/lib/site-data'
 import DepthCarousel, { type DepthCarouselEntry } from './depth-carousel/depth-carousel'
-import { DEPTH_CAROUSEL_CONFIG, IMAGE_DIM, LIQUID_DRAG_CONFIG } from './hero.config'
+import { DEPTH_CAROUSEL_CONFIG, IMAGE_DIM, LIQUID_DRAG_CONFIG, SLIDES, type Slide } from './hero.config'
 import LiquidDrag, { type LiquidDragApi, type LiquidDragItem } from './liquid-drag/liquid-drag'
 
 const pad = (value: number) => String(value).padStart(2, '0')

@@ -1,4 +1,4 @@
-import { TICKER_ITEMS } from '@/lib/site-data'
+import { TICKER_ITEMS } from './ticker.config'
 
 function TickerGroup() {
   return (

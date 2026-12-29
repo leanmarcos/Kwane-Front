@@ -1,5 +1,5 @@
 import { Aperture, Droplets, Wrench } from 'lucide-react'
-import { REASONS, type Reason } from '@/lib/site-data'
+import { REASONS, type Reason } from './why-vanta.config'
 
 const ICONS: Record<Reason['icon'], typeof Droplets> = {
   droplets: Droplets,
