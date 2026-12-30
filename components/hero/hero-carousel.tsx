@@ -112,6 +112,7 @@ function StaticHero() {
 export function HeroCarousel() {
   const [mode, setMode] = useState<'liquid' | 'depth' | null>(null)
   const [displayFont, setDisplayFont] = useState<string | null>(null)
+  // FIXME(leanmarcos, 2026-12): goes stale when `mode` changes, since the new carousel restarts at slide 1. See docs/pending/TODO.md
   const [index, setIndex] = useState(0)
   const apiRef = useRef<LiquidDragApi | null>(null)
 
