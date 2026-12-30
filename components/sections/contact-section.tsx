@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { CopyEmailButton } from '@/components/copy-email-button'
+import { CopyEmailButton } from '@/components/sections/copy-email-button'
 import { BRAND, emailHref } from '@/lib/site-data'
 
 const STUDIO_EMAIL = emailHref(

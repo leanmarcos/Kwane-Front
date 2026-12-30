@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { BrandLockup } from '@/components/brand-mark'
+import { BrandLockup } from '@/components/layout/brand-mark'
 import { cn } from '@/lib/utils'
 
 const NAV = [

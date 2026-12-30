@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BrandLockup } from '@/components/brand-mark'
+import { BrandLockup } from '@/components/layout/brand-mark'
 import { BRAND } from '@/lib/site-data'
 
 const COLUMNS = [
