@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Anton, Archivo } from 'next/font/google'
+import { BRAND } from '@/lib/site-data'
 import './globals.css'
 
 const anton = Anton({
@@ -17,18 +18,18 @@ const archivo = Archivo({
 })
 
 const description =
-  'VANTA builds field-ready cinema cameras, wearable POV systems and smart telescopes for the shots, skies and stories you only get once.'
+  `${BRAND.name} builds field-ready cinema cameras, wearable POV systems and smart telescopes for the shots, skies and stories you only get once.`
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vantaoptics.com'),
+  metadataBase: new URL(BRAND.url),
   title: {
-    default: 'Kwane Inc. Optics — See it first.',
-    template: '%s — VANTA Optics',
+    default: `${BRAND.fullName} Optics — See it first.`,
+    template: `%s — ${BRAND.fullName}`,
   },
   description,
-  applicationName: 'VANTA Optics',
+  applicationName: BRAND.fullName,
   keywords: [
-    'VANTA Optics',
+    BRAND.fullName,
     'POV camera',
     'cinema camera',
     'smart telescope',
@@ -38,8 +39,8 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    siteName: 'VANTA Optics',
-    title: 'VANTA Optics — See it first.',
+    siteName: BRAND.fullName,
+    title: `${BRAND.fullName} Optics — See it first.`,
     description,
     images: [
       {
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VANTA Optics — See it first.',
+    title: `${BRAND.fullName} Optics — See it first.`,
     description,
     images: ['/images/slide-hook.webp'],
   },

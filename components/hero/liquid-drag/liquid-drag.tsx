@@ -71,7 +71,7 @@ export default function LiquidDrag({
   onIndexChange,
   className = '',
   style,
-  ariaLabel = 'Vanta hero carousel',
+  ariaLabel = 'Hero carousel',
   apiRef
 }: LiquidDragProps) {
   const root = useRef<HTMLDivElement>(null);

@@ -1,4 +1,5 @@
 import { Aperture, Droplets, Wrench } from 'lucide-react'
+import { BRAND } from '@/lib/site-data'
 import { REASONS, type Reason } from './why-vanta.config'
 
 const ICONS: Record<Reason['icon'], typeof Droplets> = {
@@ -12,7 +13,7 @@ export function WhyVanta() {
     <section aria-labelledby="why-heading" className="bg-silver text-ink">
       <div className="mx-auto max-w-[1680px] px-5 py-20 md:px-8 md:py-28 lg:py-32">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/25 pb-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.26em]">03 — Why VANTA</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.26em]">03 — Why {BRAND.name}</p>
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-ink/65">
             No shortcuts. No excuses.
           </p>

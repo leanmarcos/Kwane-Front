@@ -1,3 +1,5 @@
+import { BRAND } from '@/lib/site-data'
+
 export type Testimonial = {
   quote: string
   name: string
@@ -15,7 +17,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Amara Okafor',
     role: 'Wildlife cinematographer',
     place: 'Maasai Mara, Kenya',
-    product: 'Shot on VANTA FIELD 8K',
+    product: `Shot on ${BRAND.name} FIELD 8K`,
     image: '/images/portrait-amara.webp',
     alt: 'Black-and-white portrait of Amara Okafor in the savanna',
   },
@@ -25,7 +27,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Jonas Lindqvist',
     role: 'Arctic expedition guide',
     place: 'Tromsø, Norway',
-    product: 'Shot on VANTA POV 01',
+    product: `Shot on ${BRAND.name} POV 01`,
     image: '/images/portrait-jonas.webp',
     alt: 'Black-and-white portrait of Jonas Lindqvist in a frost-covered parka',
   },
@@ -35,7 +37,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Sofía Herrera',
     role: 'Astro photographer',
     place: 'Atacama Desert, Chile',
-    product: 'Shot on VANTA DEEP 200',
+    product: `Shot on ${BRAND.name} DEEP 200`,
     image: '/images/portrait-sofia.webp',
     alt: 'Black-and-white portrait of Sofía Herrera with an observatory behind her',
   },
@@ -45,7 +47,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: 'Marcus Chen',
     role: 'Surf filmmaker',
     place: 'Oahu, Hawaiʻi',
-    product: 'Shot on VANTA FIELD 8K',
+    product: `Shot on ${BRAND.name} FIELD 8K`,
     image: '/images/portrait-marcus.webp',
     alt: 'Black-and-white portrait of Marcus Chen on a beach',
   },
