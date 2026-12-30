@@ -35,6 +35,7 @@ export interface DepthCarouselProps {
   cardHeight?: number;
   radius?: number;
   tint?: string;
+  imageDim?: number;
   depth?: number;
   spread?: number;
   tilt?: number;
@@ -90,6 +91,7 @@ const DepthCarousel = ({
   cardHeight = 380,
   radius = 18,
   tint = '#05060a',
+  imageDim = 0.4,
   depth = 220,
   spread = 90,
   tilt = 22,
@@ -490,7 +492,7 @@ const DepthCarousel = ({
                   }}
                   style={{ background: tint }}
                 />
-                <span className="pointer-events-none absolute inset-0 bg-ink/40" aria-hidden="true" />
+                <span className="pointer-events-none absolute inset-0 bg-ink" style={{ opacity: imageDim }} aria-hidden="true" />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center sm:p-5">
                   <span
                     className="whitespace-pre-line font-display text-[clamp(1.65rem,8.2vw,2.8rem)] uppercase leading-[0.88] tracking-[-0.01em]"
